@@ -1,5 +1,6 @@
 from __future__ import annotations
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from fastapi import FastAPI
@@ -28,6 +29,7 @@ async def lifespan(app: FastAPI):
         "interval",
         minutes=settings.scrape_interval_minutes,
         id="collect_snapshot",
+        next_run_time=datetime.now(timezone.utc),
     )
     scheduler.start()
     yield
